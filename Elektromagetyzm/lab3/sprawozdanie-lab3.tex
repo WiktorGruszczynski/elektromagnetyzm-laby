@@ -1,0 +1,922 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Język i kodowanie ----------
+\usepackage{iftex}
+\ifPDFTeX                      % pdfLaTeX (m.in. domyslny silnik Overleafa)
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \newcommand{\tptimes}{\fontfamily{qtm}\selectfont}   % TeX Gyre Termes (Times)
+\else                          % XeLaTeX / LuaLaTeX / Tectonic
+  \usepackage{fontspec}
+  \setmainfont{lmroman10-regular.otf}[
+    BoldFont=lmroman10-bold.otf, ItalicFont=lmroman10-italic.otf,
+    BoldItalicFont=lmroman10-bolditalic.otf]
+  \setmonofont{lmmono10-regular.otf}
+  \newfontfamily\tptimes{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf, ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]
+\fi
+\usepackage[polish]{babel}
+
+% ---------- Matematyka, grafika, tabele ----------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{placeins}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt plus 1fil}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\usepackage{caption}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+
+% Barwy serii (rozróżnialne także w druku cz.-b. dzięki kształtom znaczników)
+\definecolor{seriaA}{HTML}{1F5FA9}   % niebieski  -- położenie xx' / składowa pozioma
+\definecolor{seriaB}{HTML}{C62828}   % czerwony   -- położenie xy' / składowa pionowa
+\definecolor{seriaC}{HTML}{2E7D32}   % zielony    -- położenie xz'
+\definecolor{limKolor}{HTML}{333333} % poziom dopuszczalny
+\pgfplotsset{
+  wykres/.style={
+    width=0.96\textwidth, height=14.5cm, grid=major,
+    grid style={line width=0.2pt, draw=gray!18},
+    major grid style={line width=0.35pt, draw=gray!30},
+    xmin=0, xmax=1000, xtick={0,100,...,1000},
+    x tick label style={/pgf/number format/1000 sep={}},
+    xlabel={Częstotliwość $f$ [MHz]},
+    y tick label style={/pgf/number format/use comma},
+    legend cell align=left, legend columns=3,
+    legend style={font=\small, fill=white, draw=gray!40, at={(0.5,0)}, anchor=north, yshift=-1.25cm,
+                  /tikz/every even column/.append style={column sep=1.0em}},
+    tick label style={font=\small}, label style={font=\small}
+  }
+}
+\usepackage[hidelinks,unicode]{hyperref}
+\emergencystretch=1em
+% Wstawianie wierszy tabel z plików: prymityw TeX-a działa w tabular przed \bottomrule
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1.tex }\makeatother
+\newcommand{\dBuV}{\text{dB\textmu V}}
+
+% ---------- Strona tytułowa: odwzorowanie Szablon_strony_tytulowej_LKEMBEM.doc ----------
+\newcolumntype{Y}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{Z}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{W}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newlength{\tpw}\newlength{\tpt}
+\newlength{\tpcA}\newlength{\tpcB}\newlength{\tpcC}
+\newlength{\tpAB}\newlength{\tpBC}\newlength{\tpABC}
+\newlength{\tpsig}
+\newcommand{\tplengths}{%
+  \setlength{\tabcolsep}{5pt}%
+  \setlength{\arrayrulewidth}{0.5pt}%
+  \setlength{\tpw}{\dimexpr\textwidth-4\arrayrulewidth-6\tabcolsep-1pt\relax}%
+  \setlength{\tpcA}{0.4966\tpw}%
+  \setlength{\tpcB}{0.2481\tpw}%
+  \setlength{\tpcC}{0.2553\tpw}%
+  \setlength{\tpAB}{\dimexpr\tpcA+\tpcB+2\tabcolsep+\arrayrulewidth\relax}%
+  \setlength{\tpBC}{\dimexpr\tpcB+\tpcC+2\tabcolsep+\arrayrulewidth\relax}%
+  \setlength{\tpABC}{\dimexpr\tpAB+\tpcC+2\tabcolsep+\arrayrulewidth\relax}%
+  \setlength{\tpsig}{\dimexpr(\tpABC-2\arrayrulewidth)/3\relax}}
+\newcommand{\tph}[1]{\setlength{\tpt}{#1}\rule[-0.5\tpt]{0pt}{\tpt}}
+
+% ---------- Dane do strony tytułowej (trzech równorzędnych autorów, kolejność alfabetyczna) ----------
+\newcommand{\tpTermin}{PN/N, 15.15 - 18.45}
+\newcommand{\tpGrupa}{5}
+\newcommand{\tpCwiczenie}{3}
+\newcommand{\tpTemat}{Pomiar emisyjności urządzeń elektrycznych w~komorze GTEM}
+\newcommand{\tpDataWyk}{23.11.2026}
+\newcommand{\tpDataOdd}{05.12.2026}
+\newcommand{\tpWersja}{Oryginał}
+\newcommand{\tpOsobaA}{Wiktor Gruszczyński, 283808}
+\newcommand{\tpOsobaB}{Nikodem Konieczny, 283838}
+\newcommand{\tpOsobaC}{Filip Rodziewicz, 283825}
+\newcommand{\tpPodpisA}{Wiktor Gruszczyński}
+\newcommand{\tpPodpisB}{Nikodem Konieczny}
+\newcommand{\tpPodpisC}{Filip Rodziewicz}
+
+\newcommand{\stronatytulowa}{%
+\begin{titlepage}
+\thispagestyle{empty}
+\tptimes\fontsize{12}{14.4}\selectfont
+\tplengths
+\arrayrulecolor[HTML]{BFBFBF}
+\noindent
+\begin{tabular}{|Z{\tpcA}|Z{\tpcB}|Z{\tpcC}|}
+\hline
+\multicolumn{3}{|Y{\tpABC}|}{%
+  \textbf{\textsc{Politechnika Wrocławska}}\newline
+  \textbf{\textsc{Katedra Telekomunikacji i~Teleinformatyki}}} \\
+\hline
+\multicolumn{1}{|Y{\tpcA}|}{\vspace*{3pt}%
+  \textbf{\textsc{Bezpieczeństwo elektromagnetyczne}}\vspace*{3pt}} &
+\multicolumn{2}{Y{\tpBC}|}{\textsc{Termin zajęć: \tpTermin}} \\
+\hline
+\tph{20pt}\textsc{Nr grupy:} \textbf{\tpGrupa} &
+\multicolumn{2}{Z{\tpBC}|}{\textsc{Nr ćwiczenia:} \textbf{\tpCwiczenie}} \\
+\hline
+\multicolumn{1}{|W{\tpcA}|}{%
+  \textsc{Skład grupy:}\newline
+  \textsc{\tpOsobaA}\newline
+  \textsc{\tpOsobaB}\newline
+  \textsc{\tpOsobaC}\vspace*{6pt}} &
+\multicolumn{2}{W{\tpBC}|}{\multirow[t]{3}{\tpBC}{%
+  \textsc{Temat ćwiczenia:}\newline
+  \textbf{\textsc{\tpTemat}}}} \\
+\cline{1-1}
+\multicolumn{1}{|Z{\tpcA}|}{\tph{22pt}%
+  \textsc{Data wykonania ćw.:} \textbf{\tpDataWyk}} &
+\multicolumn{2}{Z{\tpBC}|}{} \\
+\cline{1-1}
+\multicolumn{1}{|Z{\tpcA}|}{\vspace*{3pt}%
+  \textsc{Wersja sprawozdania:}\newline
+  \hfill\textbf{\textsc{\tpWersja}}\vspace*{3pt}} &
+\multicolumn{2}{Z{\tpBC}|}{} \\
+\hline
+\multicolumn{2}{|Z{\tpAB}|}{\tph{26pt}\textsc{Data oddania sprawozdania:} \textbf{\tpDataOdd}} &
+  \textsc{Ocena:} \\
+\hline
+\multicolumn{3}{|Y{\tpABC}|}{\tph{26pt}%
+  \textbf{Zapoznałem się z~niniejszym sprawozdaniem i~uważam je za wykonane poprawnie.}} \\
+\hline
+\multicolumn{3}{|Y{\tpABC}|}{\setlength{\tabcolsep}{0pt}%
+  \begin{tabular}{@{}Y{\tpsig}|Y{\tpsig}|Y{\tpsig}@{}}
+    \tph{28pt}\fontsize{10}{12}\selectfont\tpPodpisA &
+    \fontsize{10}{12}\selectfont\tpPodpisB &
+    \fontsize{10}{12}\selectfont\tpPodpisC
+  \end{tabular}} \\
+\hline
+\end{tabular}
+\arrayrulecolor{black}
+\end{titlepage}}
+
+
+\addto\captionspolish{\renewcommand{\refname}{Bibliografia}}
+\begin{document}
+\stronatytulowa
+
+\section{Cel ćwiczenia}
+
+Zgodnie z~instrukcją celem ćwiczenia jest:
+\begin{quote}
+\emph{,,Zapoznanie z~alternatywnymi metodami pomiaru zaburzeń elektromagnetycznych
+promieniowanych przez urządzenia elektroniczne oraz ze sposobami korelacji uzyskiwanych tymi
+metodami wyników z~wartościami mierzonymi na stanowisku pomiarowym w~otwartej przestrzeni
+OATS (zalecanym normami przedmiotowymi).''}~\cite{instr}
+\end{quote}
+Jako metodę alternatywną zastosowano pomiar w~komorze GTEM. Badanym urządzeniem (BU) był zegarek
+\textbf{Garmin f\={e}nix\textsuperscript{\textregistered}~7X Pro --- wersja Solar}. Na podstawie pomiarów w~trzech położeniach zegarka w~komorze
+wyznaczono całkowitą moc promieniowaną, a~z~niej największe wartości składowej poziomej
+i~pionowej natężenia pola elektrycznego w~odległości $3\ \mathrm{m}$ i~$10\ \mathrm{m}$.
+Wyniki porównano z~poziomami dopuszczalnymi dla urządzeń klasy~B.
+
+\section{Stanowisko pomiarowe}
+
+\subsection{Metoda pomiarowa}
+
+Komora GTEM to ekranowany odcinek linii współosiowej o~przekroju prostokątnym, rozszerzający
+się od wejścia (wierzchołka) w~stronę obciążenia. Wewnętrznym przewodnikiem jest płaska
+płyta --- septum. Pole wytworzone przez badane urządzenie wzbudza w~komorze falę TEM,
+a~na wejściu komory pojawia się napięcie mierzone odbiornikiem~\cite{dodatek}.
+
+Zastosowano metodę uproszczoną opisaną w~rozdz.~1.5 materiałów pomocniczych~\cite{dodatek}.
+BU mierzy się w~trzech wzajemnie prostopadłych położeniach (xx', xy', xz'), a~suma mocy
+z~tych położeń jest traktowana jako całkowita moc promieniowana przez urządzenie. Następnie
+urządzenie zastępuje się dipolem półfalowym promieniującym tę samą moc nad doskonale
+przewodzącą płaszczyzną i~liczy się pole w~miejscu anteny pomiarowej. Zakłada się przy tym,
+że małe urządzenie nie ma większego zysku niż dipol półfalowy, więc wynik jest
+oszacowaniem od góry. Jeżeli tak policzone pole jest niższe od poziomu dopuszczalnego, to
+urządzenie spełnia wymagania. Jeżeli jest wyższe, metoda uproszczona nie wystarcza do oceny
+i~trzeba wykonać pełniejsze pomiary (np. w~12 położeniach)~\cite{dodatek}.
+
+\subsection{Konfiguracja stanowiska pomiarowego}
+
+\subsubsection{Spis aparatury pomiarowej}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Spis aparatury i~wyposażenia stanowiska pomiarowego.}
+  \label{tab:aparatura}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{|c|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{8.4cm}|}
+    \hline
+    \textbf{Lp.} & \textbf{Nazwa przyrządu / elementu} & \multicolumn{1}{c|}{\textbf{Model lub typ, uwagi}} \\
+    \hline
+    1 & Analizator widma / odbiornik pomiarowy & Rohde \& Schwarz (HAMEG) HMS3010, $3\ \mathrm{GHz}$,
+        z~generatorem śledzącym (nieużywany); tryb \emph{Sweep} w~pomiarze wstępnym
+        i~\emph{Receiver} z~detektorem QP w~pomiarze końcowym \\
+    \hline
+    2 & Komora GTEM & TESCOM TC-5062C (wg rysunku w~instrukcji~\cite{instr}),
+        wymiary przekroju w~tabeli~\ref{tab:wymiary} \\
+    \hline
+    3 & Przewód pomiarowy & współosiowy, TESCOM, tłumienność z~etykiety na przewodzie
+        (rys.~\ref{fig:kabel}) \\
+    \hline
+    4 & Stolik z~dielektryka & wykonany ze styropianu, umożliwiający zmianę wysokości BU \\
+    \hline
+    5 & Badane urządzenie (BU) & zegarek Garmin f\={e}nix\textsuperscript{\textregistered}~7X Pro, wersja Solar, zasilany z~własnego
+        akumulatora, bez dołączonych przewodów \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsubsection{Opis konfiguracji}
+
+Odbiornik połączono przewodem pomiarowym z~wejściem w~wierzchołku komory
+(rys.~\ref{fig:stanowisko}). Zegarek ustawiono na stoliku ze styropianu na osi komory, pod
+septum. Za początek układu współrzędnych BU przyjęto środek geometryczny koperty, ponieważ
+nie da się wskazać, gdzie w~zegarku znajduje się źródło pola~\cite{instr}. Badany zegarek
+pokazano na rys.~\ref{fig:zegarek}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.32\textwidth]{rys/zegarek.jpg}
+  \caption{Badane urządzenie --- zegarek Garmin f\={e}nix~7X Pro Solar (zdjęcie własne).}
+  \label{fig:zegarek}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{rys/stanowisko_instr.png}
+  \caption{Stanowisko do pomiaru emisyjności w~komorze GTEM: odbiornik i~komora TC-5062C
+           (rysunek z~\cite{instr}).}
+  \label{fig:stanowisko}
+\end{figure}
+
+Wymiary przekroju komory w~miejscu ustawienia zegarka zestawiono
+w~tabeli~\ref{tab:wymiary}; oznaczenia są takie jak na rys.~\ref{fig:przekroj}.
+Wysokości środka zegarka nad dnem komory $y_0$ nie zapisano w~protokole. Zgodnie
+z~instrukcją BU ustawia się tak, żeby jego środek leżał w~środku przestrzeni pomiarowej
+komory~\cite{instr}, dlatego przyjęto $y_0 = b/2$. Wpływ tego założenia na wynik
+oszacowano w~p.~\ref{sec:eoy}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Wymiary przekroju poprzecznego komory GTEM i~położenie BU.}
+  \label{tab:wymiary}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{|l|c|c|l|}
+    \hline
+    \textbf{Wielkość} & \textbf{Oznaczenie} & \textbf{Wartość} & \textbf{Źródło} \\
+    \hline
+    odległość septum od dna komory & $b$ & $30\ \mathrm{cm}$ & protokół \\
+    \hline
+    szerokość komory & $2a$ & $23\ \mathrm{cm}$ & protokół \\
+    \hline
+    odległość septum od bocznej ściany & $g$ & $6\ \mathrm{cm}$ & protokół \\
+    \hline
+    wysokość środka BU nad dnem & $y_0$ & $15\ \mathrm{cm}$ & przyjęto $y_0 = b/2$ \\
+    \hline
+    położenie BU względem osi komory & $x_0$ & $0\ \mathrm{cm}$ & BU na osi komory \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\textwidth]{rys/przekroj.png}
+  \caption{Przekrój poprzeczny komory GTEM i~oznaczenia wymiarów (rys.~10 z~\cite{dodatek}).}
+  \label{fig:przekroj}
+\end{figure}
+
+\section{Realizacja ćwiczenia}
+
+\subsection{Położenia badanego urządzenia}
+
+Pomiary wykonano dla trzech podstawowych położeń zegarka pokazanych na
+rys.~\ref{fig:polozenia}. Ustawienie osi zegarka zanotowano w~protokole względem kolorów
+ścian sześcianu z~rysunku: w~położeniu xx' bok koperty leżący naprzeciw pomarańczowego
+przycisku był skierowany w~stronę ściany różowej (oś $+z'$). Kolejne położenia uzyskano,
+obracając zegarek tak, jak pokazano na rysunku, bez zmiany położenia jego środka.
+W~dalszej części pomiary w~położeniach xx', xy' i~xz' nazywane są odpowiednio
+\emph{pomiarem 1}, \emph{2} i~\emph{3}, tak jak w~protokole.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{rys/polozenia.png}
+  \caption{Podstawowe położenia badanego urządzenia w~komorze GTEM (rys.~9 z~\cite{dodatek}).}
+  \label{fig:polozenia}
+\end{figure}
+
+\subsection{Pomiar wstępny}
+
+W~każdym położeniu najpierw wykonano pomiar wstępny w~trybie analizatora widma. Nastawy
+przyjęto wg instrukcji~\cite{instr}; parametry, których instrukcja nie podaje (VBW, czas
+przemiatania, tłumik, skala), odczytano z~ekranu przyrządu (rys.~\ref{fig:ekrany}).
+Funkcję \emph{Max hold} włączano dopiero po zamknięciu drzwi komory.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Nastawy analizatora HMS3010 w~pomiarze wstępnym.}
+  \label{tab:nastawy-wst}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{|l|l|}
+    \hline
+    \textbf{Parametr} & \textbf{Wartość} \\
+    \hline
+    Tryb (\emph{Mode}) & \emph{Sweep} \\
+    \hline
+    Zakres częstotliwości & $30$--$1000\ \mathrm{MHz}$ (\emph{Center} $515\ \mathrm{MHz}$, \emph{Span} $970\ \mathrm{MHz}$) \\
+    \hline
+    RBW / VBW & $100\ \mathrm{kHz}$ / $300\ \mathrm{kHz}$ \\
+    \hline
+    Detektor / ślad & \emph{Max peak} / \emph{Max hold} \\
+    \hline
+    Czas przemiatania (SWT) & $2{,}91\ \mathrm{s}$ \\
+    \hline
+    Poziom odniesienia / tłumik & $30\ \dBuV$ (w~pomiarze 3: $31\ \dBuV$) / $0\ \mathrm{dB}$ \\
+    \hline
+    Skala pionowa & $0{,}5\ \mathrm{dB/dz.}$ \\
+    \hline
+    Jednostka & $\dBuV$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Instrukcja zaleca mierzyć tylko sygnały wystające co najmniej $5\ \mathrm{dB}$ ponad
+szum~\cite{instr}. W~żadnym położeniu taki prążek się nie pojawił --- ślad \emph{Max hold}
+zajmował pasmo ok.~$27$--$29\ \dBuV$ w~całym zakresie (rys.~\ref{fig:ekrany}). Dlatego
+podzielono ekran na 10 działek siatki (po $97\ \mathrm{MHz}$) i~w~każdej odczytano markerem
+częstotliwość i~poziom najwyższego prążka, czyli lokalnego maksimum zaburzeń w~tym fragmencie
+pasma. Instrukcja każe zapisywać właśnie lokalne maksima zaburzeń promieniowanych w~funkcji
+częstotliwości~\cite{instr}; podział na działki zapewnił, że wybrane maksima są rozłożone
+w~całym zakresie $30$--$1000\ \mathrm{MHz}$, a~nie skupione w~jednym miejscu widma.
+W~ten sposób w~każdym położeniu zapisano 10~częstotliwości.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.325\textwidth}\centering
+    \includegraphics[width=\linewidth]{rys/ekran_xx.jpg}\\{\small a) pomiar 1 (xx'), marker $911{,}80\ \mathrm{MHz}$}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.325\textwidth}\centering
+    \includegraphics[width=\linewidth]{rys/ekran_xy.jpg}\\{\small b) pomiar 2 (xy'), marker $917{,}62\ \mathrm{MHz}$}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.325\textwidth}\centering
+    \includegraphics[width=\linewidth]{rys/ekran_xz.jpg}\\{\small c) pomiar 3 (xz'), marker $971{,}94\ \mathrm{MHz}$}
+  \end{minipage}
+  \caption{Ekran analizatora HMS3010 po zakończeniu pomiaru wstępnego w~poszczególnych
+           położeniach (zdjęcia własne, karteczka z~numerem pomiaru przy ekranie).}
+  \label{fig:ekrany}
+\end{figure}
+
+\subsection{Pomiar końcowy}
+
+Z~częstotliwości zapisanych w~pomiarze wstępnym wybrano 10, w~tym $401{,}58\ \mathrm{MHz}$
+i~$737{,}20\ \mathrm{MHz}$, które pojawiły się we wszystkich trzech położeniach. Dla każdej
+z~nich w~każdym położeniu zmierzono poziom detektorem quasi-szczytowym (QP), z~nastawami
+z~tabeli~\ref{tab:nastawy-kon}. Odbiornik dostrajano pokrętłem w~zakresie
+$\pm 50\ \mathrm{kHz}$ wokół częstotliwości z~pomiaru wstępnego, szukając największego
+wskazania. Zapisywano częstotliwość po dostrojeniu i~poziom.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Nastawy odbiornika w~pomiarze końcowym~\cite{instr}.}
+  \label{tab:nastawy-kon}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{|l|l|}
+    \hline
+    \textbf{Parametr} & \textbf{Wartość} \\
+    \hline
+    Tryb (\emph{Mode}) & \emph{Receiver} \\
+    \hline
+    Detektor & quasi-szczytowy (QP) \\
+    \hline
+    RBW & $120\ \mathrm{kHz}$ \\
+    \hline
+    Krok strojenia (\emph{Step}) & $10\ \mathrm{kHz}$ \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Tłumienność przewodu pomiarowego}
+
+Tłumienność przewodu odczytano z~etykiety producenta naklejonej na przewodzie
+(rys.~\ref{fig:kabel}, tabela~\ref{tab:kabel}). Etykieta podaje wartości od
+$900\ \mathrm{MHz}$ wzwyż, a~pomiary sięgały w~dół do $83\ \mathrm{MHz}$, dlatego
+tłumienność w~mierzonym paśmie wyznaczono z~dopasowania.
+
+\begin{minipage}[c]{0.38\textwidth}
+  \centering
+  \includegraphics[width=0.85\linewidth]{rys/kabel.jpg}
+  \captionof{figure}{Etykieta z~tłumiennością przewodu pomiarowego (zdjęcie własne).}
+  \label{fig:kabel}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.58\textwidth}
+  \centering
+  \small
+  \captionof{table}{Tłumienność przewodu: etykieta i~wartości z~dopasowania~\eqref{eq:kabel}.}
+  \label{tab:kabel}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{|r|r|r|r|}
+    \hline
+    $f$ & $L_k$ (etykieta) & $L_k$ (wzór) & różnica \\
+    $[\mathrm{MHz}]$ & [dB] & [dB] & [dB] \\
+    \hline
+    900  & 0,788 & 0,789 & $-$0,001 \\
+    1750 & 1,082 & 1,100 & $-$0,018 \\
+    1850 & 1,134 & 1,131 & $+$0,003 \\
+    2450 & 1,340 & 1,302 & $+$0,038 \\
+    5750 & 1,979 & 1,995 & $-$0,016 \\
+    \hline
+  \end{tabular}
+\end{minipage}
+
+\medskip
+Tłumienność przewodu współosiowego rośnie w~przybliżeniu proporcjonalnie do pierwiastka
+z~częstotliwości, więc przyjęto
+\begin{equation}
+  L_k(f)\,[\mathrm{dB}] = c\,\sqrt{f\,[\mathrm{MHz}]}, \qquad
+  c = \frac{\sum L_i \sqrt{f_i}}{\sum f_i} = 0{,}0263\ \mathrm{dB}/\sqrt{\mathrm{MHz}},
+  \label{eq:kabel}
+\end{equation}
+gdzie $f_i$, $L_i$ to wartości z~etykiety, a~$c$ wyznaczono metodą najmniejszych kwadratów.
+Różnice względem etykiety nie przekraczają $0{,}04\ \mathrm{dB}$ (tabela~\ref{tab:kabel}).
+Przykładowo dla $f = 900\ \mathrm{MHz}$:
+$L_k = 0{,}0263 \cdot \sqrt{900}\ \mathrm{dB} = 0{,}0263 \cdot 30\ \mathrm{dB} = 0{,}789\ \mathrm{dB}$.
+
+\section{Opracowanie wyników}
+
+\subsection{Wyniki pomiaru wstępnego}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Pomiar wstępny (detektor \emph{Max peak}, RBW $100\ \mathrm{kHz}$): najwyższy prążek
+           w~każdej działce ekranu. $U$ --- poziom odczytany markerem.}
+  \label{tab:wstepny}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{|c|r|r|r|r|r|r|}
+    \hline
+    \multirow{2}{*}{\textbf{Lp.}} & \multicolumn{2}{c|}{\textbf{pomiar 1 (xx')}}
+      & \multicolumn{2}{c|}{\textbf{pomiar 2 (xy')}} & \multicolumn{2}{c|}{\textbf{pomiar 3 (xz')}} \\
+    \cline{2-7}
+     & $f$ [MHz] & $U$ [\dBuV] & $f$ [MHz] & $U$ [\dBuV] & $f$ [MHz] & $U$ [\dBuV] \\
+    \hline
+    \tabinput{tabele/t_wstepny}
+    \hline
+  \end{tabular}
+\end{table}
+
+Wyniki z~tabeli~\ref{tab:wstepny} przedstawiono osobno dla każdego położenia
+(rys.~\ref{fig:wst1}--\ref{fig:wst3}). Przerywane linie pionowe to granice działek ekranu
+($30 + k \cdot 97\ \mathrm{MHz}$), w~każdej działce zaznaczono jeden, najwyższy prążek.
+
+% #1 plik, #2 ymin, #3 ymax, #4 znacznik i kolor, #5 podpis, #6 etykieta
+\newcommand{\wykreswst}[6]{%
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[wykres, height=11.5cm, ymin=#2, ymax=#3, ytick={28.25,28.5,...,29.75},
+                 ylabel={Poziom $U$ [\dBuV]},
+                 extra x ticks={127,224,321,418,515,612,709,806,903}, extra x tick labels={},
+                 extra x tick style={grid=major, major grid style={dashed, draw=gray!70}}]
+      \addplot[ycomb, line width=0.9pt, mark size=2.6pt, #4] table[x=f, y=U] {#1};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{#5}
+  \label{#6}
+\end{figure}}
+
+\wykreswst{dane/wst_xx.dat}{28.2}{29.4}{mark=*, seriaA}
+  {Pomiar wstępny, pomiar~1 (położenie xx'): najwyższy prążek w~każdej działce ekranu
+   (dane z~tabeli~\ref{tab:wstepny}).}{fig:wst1}
+\wykreswst{dane/wst_xy.dat}{28.4}{29.7}{mark=square*, seriaB}
+  {Pomiar wstępny, pomiar~2 (położenie xy'): najwyższy prążek w~każdej działce ekranu
+   (dane z~tabeli~\ref{tab:wstepny}).}{fig:wst2}
+\wykreswst{dane/wst_xz.dat}{28.4}{29.85}{mark=triangle*, mark size=3.2pt, seriaC}
+  {Pomiar wstępny, pomiar~3 (położenie xz'): najwyższy prążek w~każdej działce ekranu
+   (dane z~tabeli~\ref{tab:wstepny}).}{fig:wst3}
+
+Wszystkie odczyty mieszczą się w~przedziale $28{,}31$--$29{,}73\ \dBuV$, czyli najwyżej
+ok.~$1{,}5$--$2\ \mathrm{dB}$ ponad środek pasma szumu widocznego na ekranie
+(rys.~\ref{fig:ekrany}). Najwyższy poziom, $29{,}73\ \dBuV$, zanotowano w~pomiarze~3 przy
+$611{,}10\ \mathrm{MHz}$; ten prążek wyraźnie odstaje od reszty na rys.~\ref{fig:ekrany}c.
+Częstotliwości $401{,}58\ \mathrm{MHz}$ i~$737{,}20\ \mathrm{MHz}$ powtarzają się we
+wszystkich położeniach, ale bez pomiaru pustej komory nie da się stwierdzić, czy pochodzą
+od zegarka. Poziomy w~trzech położeniach nie różnią się w~sposób, który można by powiązać
+z~ustawieniem zegarka.
+
+\subsection{Wyniki pomiaru końcowego}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Pomiar końcowy (detektor QP, RBW $120\ \mathrm{kHz}$). $f$ --- częstotliwość
+           z~pomiaru wstępnego, $f_d$ --- częstotliwość po dostrojeniu, $U$ --- poziom
+           odczytany na odbiorniku (bez korekcji przewodu). $^{*}$ --- dostrojenie poza
+           zakresem $\pm 50\ \mathrm{kHz}$.}
+  \label{tab:koncowy}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{|r|r|r|r|r|r|r|}
+    \hline
+    \multirow{2}{*}{$f$ [MHz]} & \multicolumn{2}{c|}{\textbf{pomiar 1 (xx')}}
+      & \multicolumn{2}{c|}{\textbf{pomiar 2 (xy')}} & \multicolumn{2}{c|}{\textbf{pomiar 3 (xz')}} \\
+    \cline{2-7}
+     & $f_d$ [MHz] & $U$ [\dBuV] & $f_d$ [MHz] & $U$ [\dBuV] & $f_d$ [MHz] & $U$ [\dBuV] \\
+    \hline
+    \tabinput{tabele/t_koncowy}
+    \hline
+  \end{tabular}
+\end{table}
+
+W~pomiarze~2 dwie częstotliwości zapisano z~odchyłką większą niż $\pm 50\ \mathrm{kHz}$:
+$213{,}50\ \mathrm{MHz}$ ($+100\ \mathrm{kHz}$) i~$281{,}10\ \mathrm{MHz}$
+($-200\ \mathrm{kHz}$). Zgodnie z~instrukcją wyniki przypisano częstotliwościom z~pomiaru
+wstępnego~\cite{instr}. Poziomy w~tych punktach nie odbiegają od pozostałych położeń
+(różnica do $0{,}03\ \mathrm{dB}$), więc nie miało to wpływu na dalsze obliczenia.
+
+Wszystkie 30 odczytów QP mieści się w~przedziale $31{,}81$--$32{,}84\ \dBuV$, a~dla tej samej
+częstotliwości poziomy w~trzech położeniach różnią się najwyżej o~$0{,}06\ \mathrm{dB}$.
+Wartości QP są przy tym o~$2{,}4$--$3{,}8\ \mathrm{dB}$ \emph{wyższe} od wartości szczytowych
+z~pomiaru wstępnego, np. dla $401{,}58\ \mathrm{MHz}$ w~pomiarze~1:
+$\Delta = U_{QP} - U_{PK} = 31{,}99\ \dBuV - 29{,}19\ \dBuV = 2{,}80\ \mathrm{dB}$.
+Dla sygnału pochodzącego od urządzenia detektor QP nie może wskazać więcej niż detektor
+szczytowy~\cite{pn16-1-1}. Różnicę tłumaczy więc inny tryb pracy przyrządu i~szersze pasmo
+RBW ($120\ \mathrm{kHz}$ zamiast $100\ \mathrm{kHz}$, co dla szumu daje
+$10\log(120/100) = 0{,}8\ \mathrm{dB}$ więcej). Razem z~brakiem zależności od położenia
+zegarka oznacza to, że odbiornik w~pomiarze końcowym wskazywał własny szum, a~emisja
+zegarka była poniżej czułości stanowiska. Obliczenia w~kolejnych punktach dają zatem
+\textbf{górne oszacowanie} pola promieniowanego przez zegarek.
+
+\subsection{Całkowita moc promieniowana}
+
+Do poziomów z~tabeli~\ref{tab:koncowy} dodano tłumienność przewodu ze
+wzoru~\eqref{eq:kabel}:
+\begin{equation}
+  U'\,[\dBuV] = U\,[\dBuV] + L_k(f)\,[\mathrm{dB}].
+  \label{eq:ukor}
+\end{equation}
+Moc dla każdego położenia i~moc całkowitą obliczono ze wzorów~(37) i~(38)
+z~\cite{dodatek}:
+\begin{equation}
+  P_{xx'} = \frac{U_{xx'}'^{\,2}}{Z_c}, \quad
+  P_{xy'} = \frac{U_{xy'}'^{\,2}}{Z_c}, \quad
+  P_{xz'} = \frac{U_{xz'}'^{\,2}}{Z_c}, \qquad
+  P_{tot} = P_{xx'} + P_{xy'} + P_{xz'},
+  \label{eq:ptot}
+\end{equation}
+gdzie $Z_c = 50\ \Omega$, a~napięcie $U'$ przeliczono z~$\dBuV$ na wolty:
+$U'\,[\mathrm{V}] = 10^{U'[\dBuV]/20} \cdot 10^{-6}$.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Poziomy po korekcji o~tłumienność przewodu i~całkowita moc promieniowana
+           przez BU.}
+  \label{tab:moc}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{|r|r|r|r|r|r|r|}
+    \hline
+    $f$ & $L_k$ & $U'_{xx'}$ & $U'_{xy'}$ & $U'_{xz'}$ & $P_{tot}$ & $P_{tot}$ \\
+    $[\mathrm{MHz}]$ & [dB] & [\dBuV] & [\dBuV] & [\dBuV] & [pW] & [dBpW] \\
+    \hline
+    \tabinput{tabele/t_moc}
+    \hline
+  \end{tabular}
+\end{table}
+
+\paragraph{Przykład obliczeń do tabeli~\ref{tab:moc}.} Dla $f = 401{,}58\ \mathrm{MHz}$:
+\begin{align*}
+  L_k &= 0{,}0263 \cdot \sqrt{401{,}58}\ \mathrm{dB} = 0{,}0263 \cdot 20{,}04\ \mathrm{dB} = 0{,}527\ \mathrm{dB} \approx 0{,}53\ \mathrm{dB},\\
+  U'_{xx'} &= 31{,}99\ \dBuV + 0{,}527\ \mathrm{dB} = 32{,}517\ \dBuV \approx 32{,}52\ \dBuV,\\
+  U'_{xx'} &= 10^{32{,}517/20}\ \mu\mathrm{V} = 42{,}26\ \mu\mathrm{V} = 4{,}226 \cdot 10^{-5}\ \mathrm{V},\\
+  P_{xx'} &= \frac{(4{,}226 \cdot 10^{-5}\ \mathrm{V})^2}{50\ \Omega} = 3{,}571 \cdot 10^{-11}\ \mathrm{W} = 35{,}71\ \mathrm{pW},\\
+  P_{tot} &= 35{,}71\ \mathrm{pW} + 35{,}62\ \mathrm{pW} + 35{,}87\ \mathrm{pW} = 107{,}20\ \mathrm{pW},\\
+  P_{tot}\,[\mathrm{dBpW}] &= 10\log\frac{107{,}20\ \mathrm{pW}}{1\ \mathrm{pW}} = 20{,}30\ \mathrm{dBpW}.
+\end{align*}
+Moce $P_{xy'}$ i~$P_{xz'}$ policzono tak samo z~$U'_{xy'} = 32{,}51\ \dBuV$
+i~$U'_{xz'} = 32{,}54\ \dBuV$.
+
+Moc całkowita wynosi $107$--$121\ \mathrm{pW}$ ($20{,}30$--$20{,}84\ \mathrm{dBpW}$) i~prawie
+nie zależy od częstotliwości. Ponieważ w~każdym położeniu zmierzono praktycznie ten sam szum,
+$P_{tot}$ jest ok.~trzy razy ($4{,}8\ \mathrm{dB}$) większa od mocy szumu w~jednym pomiarze.
+
+\subsection{Natężenie pola w~miejscu badanego urządzenia $e_{oy}$}
+\label{sec:eoy}
+
+Natężenie pola w~miejscu BU dla mocy $1\ \mathrm{W}$ na wejściu komory obliczono ze
+wzorów~(48) i~(49) z~\cite{dodatek}:
+\begin{equation}
+  e_{oy} = \frac{2}{a}\sqrt{Z_c} \sum_{m=1,3,5,\dots}
+  \frac{\cosh\!\left(\frac{m\pi}{2a}y_0\right)}{\sinh\!\left(\frac{m\pi}{2a}b\right)}
+  \cos\!\left(\frac{m\pi}{2a}x_0\right)\sin\!\left(\frac{m\pi}{2}\right)
+  J_0\!\left(\frac{m\pi}{2a}g\right),
+  \label{eq:eoy}
+\end{equation}
+gdzie $J_0$ to funkcja Bessela rzędu zerowego:
+\begin{equation}
+  J_0(x) = 1 + \sum_{k=1}^{\infty} (-1)^k \frac{1}{(k!)^2}\left(\frac{x}{2}\right)^{2k}.
+  \label{eq:j0}
+\end{equation}
+
+\paragraph{Przykład obliczeń.} Dla wymiarów z~tabeli~\ref{tab:wymiary}
+($a = 0{,}115\ \mathrm{m}$, $b = 0{,}30\ \mathrm{m}$, $g = 0{,}06\ \mathrm{m}$,
+$x_0 = 0$, $y_0 = 0{,}15\ \mathrm{m}$) pierwszy wyraz sumy ($m = 1$):
+\begin{align*}
+  \frac{\pi}{2a} &= \frac{\pi}{0{,}23\ \mathrm{m}} = 13{,}66\ \mathrm{m^{-1}},\\
+  \frac{\cosh(13{,}66 \cdot 0{,}15)}{\sinh(13{,}66 \cdot 0{,}30)} &= \frac{\cosh(2{,}049)}{\sinh(4{,}098)}
+     = \frac{3{,}944}{30{,}09} = 0{,}1311, \qquad
+  J_0(13{,}66 \cdot 0{,}06) = J_0(0{,}820) = 0{,}8390,\\
+  e_{oy}^{(m=1)} &= \frac{2}{0{,}115\ \mathrm{m}} \sqrt{50\ \Omega} \cdot 0{,}1311 \cdot 1 \cdot 1 \cdot 0{,}8390
+     = 122{,}98 \cdot 0{,}1100\ \tfrac{\sqrt{\Omega}}{\mathrm{m}} = 13{,}52\ \tfrac{\sqrt{\Omega}}{\mathrm{m}}.
+\end{align*}
+Wyraz dla $m = 3$ jest ponad tysiąc razy mniejszy ($5{,}9 \cdot 10^{-5}$ wobec $0{,}1100$),
+dalsze jeszcze mniejsze. Suma do $m = 99$ daje
+$e_{oy} = 13{,}53\ \sqrt{\Omega}/\mathrm{m}$.
+
+Dla porównania uproszczony wzór dla komory TEM~(50) z~\cite{dodatek},
+$e_{oy} = \sqrt{Z_c}/b = \sqrt{50}/0{,}30 = 23{,}57\ \sqrt{\Omega}/\mathrm{m}$, daje wartość
+większą. Zakłada on równomierne pole między septum a~dnem, jak między dwiema szerokimi
+płytami. W~użytej komorze septum ma szerokość tylko $2a - 2g = 11\ \mathrm{cm}$, więc
+w~połowie wysokości pole jest wyraźnie słabsze.
+
+Natężenie pola w~punkcie obserwacji jest odwrotnie proporcjonalne do $e_{oy}$, więc
+założenie $y_0 = b/2$ wpływa bezpośrednio na wynik. Zmiana $y_0$ o~$\pm 3\ \mathrm{cm}$
+($y_0 = 12$ lub $18\ \mathrm{cm}$) zmienia $e_{oy}$ do $9{,}16$ lub
+$20{,}20\ \sqrt{\Omega}/\mathrm{m}$, czyli wyniki natężenia pola o~$+3{,}4$ lub
+$-3{,}5\ \mathrm{dB}$. Jest to największe źródło niepewności w~tym opracowaniu --- wpływ
+tłumienności przewodu ($0{,}24$--$0{,}79\ \mathrm{dB}$) jest kilka razy mniejszy.
+
+\subsection{Natężenie pola w~warunkach OATS}
+
+Natężenie pola obliczono dla $h_{BU} = 0{,}8\ \mathrm{m}$, wysokości anteny
+$h_a = 1$--$4\ \mathrm{m}$ z~krokiem $10\ \mathrm{cm}$ oraz odległości $d = 3\ \mathrm{m}$
+i~$d = 10\ \mathrm{m}$~\cite{instr}. Wykorzystano wzory~(39)--(47) z~\cite{dodatek}:
+\begin{gather}
+  r_1 = \sqrt{d^2 + (h_a - h_{BU})^2}, \qquad r_2 = \sqrt{d^2 + (h_a + h_{BU})^2},
+  \qquad k_0 = \frac{\pi f\,[\mathrm{MHz}]}{150}, \label{eq:r}\\
+  |SF_H| = \left|\frac{e^{-jk_0r_1}}{r_1} - \frac{e^{-jk_0r_2}}{r_2}\right|, \qquad
+  |SF_V| = d^2 \left|\frac{e^{-jk_0r_1}}{r_1^3} + \frac{e^{-jk_0r_2}}{r_2^3}\right|, \label{eq:sf}\\
+  E_{max} = \frac{60\,k_0}{e_{oy}}\sqrt{P_{tot}}, \qquad
+  E_{Hmax} = E_{max} \cdot |SF_H|_{max}, \qquad E_{Vmax} = E_{max} \cdot |SF_V|_{max}, \label{eq:e}\\
+  E\,[\mathrm{dB\mu V/m}] = 20\log\left(E\,[\mu\mathrm{V/m}]\right). \label{eq:edb}
+\end{gather}
+$|SF_H|_{max}$ i~$|SF_V|_{max}$ to największe wartości z~31 wysokości anteny --- odpowiada to
+podnoszeniu anteny na maszcie w~poszukiwaniu maksimum na poligonie. Po zlogarytmowaniu te
+same wzory dają postać~(51) i~(52) z~\cite{dodatek}:
+\begin{gather}
+  E_{H(V)max}\,[\mathrm{dB\mu V/m}] = P_{tot}\,[\mathrm{dBpW}] + FP_{h(v)}(f,d)
+  - 20\log\frac{e_{oy}}{\sqrt{Z_c}}, \label{eq:fp}\\
+  FP_{h(v)}(f,d)\,[\mathrm{dB}] = 20\log\left(60\,k_0\,|SF_{H(V)}|_{max}\right) - 10\log Z_c . \label{eq:fp2}
+\end{gather}
+
+\paragraph{Sprawdzenie obliczeń.} Funkcje przejścia $FP$ ze wzoru~\eqref{eq:fp2} porównano
+z~tablicą~1 w~\cite{dodatek} (tabela~\ref{tab:fp}). Dla większości punktów wartości są
+identyczne co do setnych części decybela, więc obliczenia są zgodne z~materiałami. Różnice
+występują w~dwóch miejscach. W~kolumnie $FP_v$ dla $d = 3\ \mathrm{m}$ w~zakresie
+$600$--$800\ \mathrm{MHz}$ tablica powtarza wartości z~zakresu $30$--$220\ \mathrm{MHz}$
+(np. $9{,}107$ przy $600\ \mathrm{MHz}$ to wartość dla $30\ \mathrm{MHz}$), a~od
+$810\ \mathrm{MHz}$ --- wartości z~zakresu $190$--$400\ \mathrm{MHz}$. Wygląda to na błąd
+przy przepisywaniu tablicy, dlatego w~obliczeniach używano wartości liczonych, a~nie
+odczytanych z~tablicy. Drobne różnice ($\le 0{,}15\ \mathrm{dB}$) dla
+$d = 10\ \mathrm{m}$ wynikają prawdopodobnie z~innego kroku $h_a$ przyjętego w~tablicy.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Funkcje przejścia dla $h_{BU} = 0{,}8\ \mathrm{m}$: wartości obliczone
+           ze wzoru~\eqref{eq:fp2} (obl.) i~odczytane z~tablicy~1 w~\cite{dodatek} (tabl.), w~dB.}
+  \label{tab:fp}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{|r|r|r|r|r|r|r|r|r|}
+    \hline
+    \multirow{2}{*}{$f$ [MHz]} & \multicolumn{2}{c|}{$FP_h$, $d = 3\ \mathrm{m}$}
+      & \multicolumn{2}{c|}{$FP_v$, $d = 3\ \mathrm{m}$} & \multicolumn{2}{c|}{$FP_h$, $d = 10\ \mathrm{m}$}
+      & \multicolumn{2}{c|}{$FP_v$, $d = 10\ \mathrm{m}$} \\
+    \cline{2-9}
+     & obl. & tabl. & obl. & tabl. & obl. & tabl. & obl. & tabl. \\
+    \hline
+    \tabinput{tabele/t_fp}
+    \hline
+  \end{tabular}
+\end{table}
+
+\paragraph{Przykład obliczeń do tabeli~\ref{tab:fp}.} Dla $f = 100\ \mathrm{MHz}$,
+$d = 3\ \mathrm{m}$; największe $|SF_H|$ wypada przy $h_a = 2{,}4\ \mathrm{m}$:
+\begin{align*}
+  k_0 &= \frac{\pi \cdot 100}{150}\ \mathrm{m^{-1}} = 2{,}094\ \mathrm{m^{-1}},\\
+  r_1 &= \sqrt{(3\ \mathrm{m})^2 + (2{,}4\ \mathrm{m} - 0{,}8\ \mathrm{m})^2} = 3{,}400\ \mathrm{m},\\
+  r_2 &= \sqrt{(3\ \mathrm{m})^2 + (2{,}4\ \mathrm{m} + 0{,}8\ \mathrm{m})^2} = 4{,}386\ \mathrm{m},\\
+  |SF_H|_{max} &= 0{,}4496\ \mathrm{m^{-1}} \quad \text{(wzór~\eqref{eq:sf})},\\
+  FP_h &= 20\log(60\ \Omega \cdot 2{,}094\ \mathrm{m^{-1}} \cdot 0{,}4496\ \mathrm{m^{-1}}) - 10\log(50\ \Omega)\\
+       &= 35{,}04\ \mathrm{dB} - 16{,}99\ \mathrm{dB} = 18{,}05\ \mathrm{dB},
+\end{align*}
+tak jak w~tablicy.
+
+\subsubsection{Wyniki dla odległości $d = 3\ \mathrm{m}$}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Natężenie pola dla $d = 3\ \mathrm{m}$ i~porównanie z~poziomem dopuszczalnym $L$
+           (klasa B). $E_{max}$ --- większa z~wartości $E_{Hmax}$, $E_{Vmax}$.}
+  \label{tab:pole3}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{|r|r|r|r|r|r|r|c|}
+    \hline
+    $f$ & $FP_h$ & $FP_v$ & $E_{Hmax}$ & $E_{Vmax}$ & $L$ & $E_{max} - L$ & $E_{max} < L$ \\
+    $[\mathrm{MHz}]$ & [dB] & [dB] & [dB\textmu V/m] & [dB\textmu V/m] & [dB\textmu V/m] & [dB] & \\
+    \hline
+    \tabinput{tabele/t_pole_3m}
+    \hline
+  \end{tabular}
+\end{table}
+
+\paragraph{Przykład obliczeń do tabeli~\ref{tab:pole3}.} Dla $f = 401{,}58\ \mathrm{MHz}$
+($P_{tot} = 1{,}072 \cdot 10^{-10}\ \mathrm{W}$, tabela~\ref{tab:moc}):
+\begin{align*}
+  k_0 &= \frac{\pi \cdot 401{,}58}{150}\ \mathrm{m^{-1}} = 8{,}411\ \mathrm{m^{-1}},\\
+  |SF_H|_{max} &= 0{,}5438\ \mathrm{m^{-1}}\ (h_a = 1{,}0\ \mathrm{m}), \qquad
+  |SF_V|_{max} = 0{,}4659\ \mathrm{m^{-1}}\ (h_a = 1{,}5\ \mathrm{m}),\\
+  E_{max} &= \frac{60\ \Omega \cdot 8{,}411\ \mathrm{m^{-1}}}{13{,}53\ \sqrt{\Omega}/\mathrm{m}}
+     \sqrt{1{,}072 \cdot 10^{-10}\ \mathrm{W}}
+     = 37{,}30\ \sqrt{\Omega} \cdot 1{,}035 \cdot 10^{-5}\ \sqrt{\mathrm{W}}\\
+     &= 3{,}862 \cdot 10^{-4}\ \mathrm{V} = 386{,}2\ \mu\mathrm{V},\\
+  E_{Hmax} &= 386{,}2\ \mu\mathrm{V} \cdot 0{,}5438\ \mathrm{m^{-1}} = 210{,}0\ \mu\mathrm{V/m}
+     \ \rightarrow\ 20\log(210{,}0) = 46{,}45\ \mathrm{dB\mu V/m},\\
+  E_{Vmax} &= 386{,}2\ \mu\mathrm{V} \cdot 0{,}4659\ \mathrm{m^{-1}} = 179{,}9\ \mu\mathrm{V/m}
+     \ \rightarrow\ 20\log(179{,}9) = 45{,}10\ \mathrm{dB\mu V/m},\\
+  E_{max} - L &= 46{,}45\ \mathrm{dB\mu V/m} - 47\ \mathrm{dB\mu V/m} = -0{,}55\ \mathrm{dB}.
+\end{align*}
+Ten sam wynik dają wzory~\eqref{eq:fp} i~\eqref{eq:fp2}: $E_{Hmax} = 20{,}302 + 31{,}779 - 20\log(13{,}53/\sqrt{50})
+= 20{,}302 + 31{,}779 - 5{,}635 = 46{,}446 \approx 46{,}45\ \mathrm{dB\mu V/m}$.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[wykres, ymin=29, ymax=57, ytick={30,35,...,55},
+                 ylabel={Natężenie pola $E$ [dB\textmu V/m]}]
+      \addplot[only marks, mark=*, mark size=2.4pt, seriaA] table[x=f, y=EH] {dane/pole_3m.dat};
+      \addlegendentry{$E_{Hmax}$ (składowa pozioma)}
+      \addplot[only marks, mark=square*, mark size=2.2pt, seriaB] table[x=f, y=EV] {dane/pole_3m.dat};
+      \addlegendentry{$E_{Vmax}$ (składowa pionowa)}
+      \addplot[line width=1.2pt, limKolor] coordinates {(30,40) (230,40) (230,47) (1000,47)};
+      \addlegendentry{poziom dopuszczalny kl.~B}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Emisyjność zegarka Garmin f\={e}nix~7X Pro Solar przeliczona na warunki OATS dla
+           $d = 3\ \mathrm{m}$ (górne oszacowanie, dane z~tabeli~\ref{tab:pole3}).}
+  \label{fig:pole3}
+\end{figure}
+
+\subsubsection{Wyniki dla odległości $d = 10\ \mathrm{m}$}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Natężenie pola dla $d = 10\ \mathrm{m}$ i~porównanie z~poziomem dopuszczalnym $L$
+           (klasa B). $E_{max}$ --- większa z~wartości $E_{Hmax}$, $E_{Vmax}$.}
+  \label{tab:pole10}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{|r|r|r|r|r|r|r|c|}
+    \hline
+    $f$ & $FP_h$ & $FP_v$ & $E_{Hmax}$ & $E_{Vmax}$ & $L$ & $E_{max} - L$ & $E_{max} < L$ \\
+    $[\mathrm{MHz}]$ & [dB] & [dB] & [dB\textmu V/m] & [dB\textmu V/m] & [dB\textmu V/m] & [dB] & \\
+    \hline
+    \tabinput{tabele/t_pole_10m}
+    \hline
+  \end{tabular}
+\end{table}
+
+\paragraph{Przykład obliczeń do tabeli~\ref{tab:pole10}.} Dla $f = 401{,}58\ \mathrm{MHz}$,
+$d = 10\ \mathrm{m}$: $|SF_H|_{max} = 0{,}1940\ \mathrm{m^{-1}}$ ($h_a = 2{,}4\ \mathrm{m}$),
+$|SF_V|_{max} = 0{,}1534\ \mathrm{m^{-1}}$ ($h_a = 1{,}0\ \mathrm{m}$), $E_{max}$ jak wyżej:
+\begin{align*}
+  E_{Hmax} &= 386{,}2\ \mu\mathrm{V} \cdot 0{,}1940\ \mathrm{m^{-1}} = 74{,}92\ \mu\mathrm{V/m}
+     \ \rightarrow\ 20\log(74{,}92) = 37{,}49\ \mathrm{dB\mu V/m},\\
+  E_{Vmax} &= 386{,}2\ \mu\mathrm{V} \cdot 0{,}1534\ \mathrm{m^{-1}} = 59{,}24\ \mu\mathrm{V/m}
+     \ \rightarrow\ 20\log(59{,}24) = 35{,}45\ \mathrm{dB\mu V/m},\\
+  E_{max} - L &= 37{,}49\ \mathrm{dB\mu V/m} - 37\ \mathrm{dB\mu V/m} = +0{,}49\ \mathrm{dB}.
+\end{align*}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[wykres, ymin=16, ymax=47, ytick={20,25,...,45},
+                 ylabel={Natężenie pola $E$ [dB\textmu V/m]}]
+      \addplot[only marks, mark=*, mark size=2.4pt, seriaA] table[x=f, y=EH] {dane/pole_10m.dat};
+      \addlegendentry{$E_{Hmax}$ (składowa pozioma)}
+      \addplot[only marks, mark=square*, mark size=2.2pt, seriaB] table[x=f, y=EV] {dane/pole_10m.dat};
+      \addlegendentry{$E_{Vmax}$ (składowa pionowa)}
+      \addplot[line width=1.2pt, limKolor] coordinates {(30,30) (230,30) (230,37) (1000,37)};
+      \addlegendentry{poziom dopuszczalny kl.~B}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Emisyjność zegarka Garmin f\={e}nix~7X Pro Solar przeliczona na warunki OATS dla
+           $d = 10\ \mathrm{m}$ (górne oszacowanie, dane z~tabeli~\ref{tab:pole10}).}
+  \label{fig:pole10}
+\end{figure}
+
+\subsection{Ocena zgodności}
+
+Zegarek jest urządzeniem powszechnego użytku stosowanym w~środowisku mieszkalnym, dlatego
+przyjęto wymagania dla klasy~B. Poziomy dopuszczalne wzięto z~tabeli~1
+instrukcji~\cite{instr} (PN-EN~55011 klasa~B~\cite{pn55011}): $40/47\ \mathrm{dB\mu V/m}$
+dla $3\ \mathrm{m}$ i~$30/37\ \mathrm{dB\mu V/m}$ dla $10\ \mathrm{m}$ (odpowiednio poniżej
+i~powyżej $230\ \mathrm{MHz}$). Takie same wartości dla klasy~B podaje norma PN-EN~55032
+dla urządzeń multimedialnych~\cite{pn55032}, do których można zaliczyć zegarek z~łącznością
+bezprzewodową, więc wybór normy nie zmienia oceny.
+
+Wyniki z~tabel~\ref{tab:pole3} i~\ref{tab:pole10} (rys.~\ref{fig:pole3}
+i~\ref{fig:pole10}):
+\begin{itemize}
+  \item $d = 3\ \mathrm{m}$: górne oszacowanie jest niższe od poziomu dopuszczalnego dla
+        4~z~10 częstotliwości ($83{,}42$; $110{,}58$; $281{,}30$; $401{,}58\ \mathrm{MHz}$),
+        z~zapasem od $0{,}55$ do $7{,}49\ \mathrm{dB}$. Dla 6~częstotliwości
+        ($213{,}40$ oraz od $545{,}14$ do $911{,}80\ \mathrm{MHz}$) jest wyższe, o~$2{,}00$
+        do $8{,}15\ \mathrm{dB}$.
+  \item $d = 10\ \mathrm{m}$: oszacowanie jest niższe od poziomu dopuszczalnego dla
+        3~częstotliwości ($83{,}42$; $110{,}58$; $281{,}30\ \mathrm{MHz}$), z~zapasem od
+        $2{,}67$ do $5{,}65\ \mathrm{dB}$. Dla 7~częstotliwości ($213{,}40$, $401{,}58$ oraz od
+        $545{,}14$ do $911{,}80\ \mathrm{MHz}$) jest wyższe, o~$0{,}49$ do $8{,}26\ \mathrm{dB}$.
+\end{itemize}
+
+Przekroczenia rosną z~częstotliwością, choć zmierzona moc jest prawie stała
+(tabela~\ref{tab:moc}). Wynika to z~funkcji przejścia --- $FP$ rośnie z~częstotliwością
+o~ok.~$20$--$27\ \mathrm{dB}$ między $83$ a~$912\ \mathrm{MHz}$ (tabela~\ref{tab:fp}), bo zawiera
+czynnik~$k_0$. Przy stałym poziomie szumu odbiornika oszacowanie pola rośnie więc razem
+z~częstotliwością, niezależnie od zegarka.
+
+Zgodnie z~\cite{dodatek} przekroczenie w~metodzie uproszczonej nie oznacza, że urządzenie nie
+spełnia wymagań. Tutaj dodatkowo napięcia wejściowe były szumem odbiornika, a~nie sygnałem
+zegarka, więc przekroczenia pokazują granicę czułości stanowiska, a~nie rzeczywistą emisję.
+Zgodność z~wymaganiami klasy~B wykazano więc tylko dla częstotliwości, przy których górne
+oszacowanie jest niższe od poziomu dopuszczalnego. Zapas większy niż ok.~$3{,}5\ \mathrm{dB}$,
+czyli niż wpływ nieznanego $y_0$ (p.~\ref{sec:eoy}), jest tylko dla $83{,}42\ \mathrm{MHz}$
+(obie odległości) i~$110{,}58\ \mathrm{MHz}$ (dla $3\ \mathrm{m}$). Dla częstotliwości
+z~przekroczeniem ćwiczenie nie daje rozstrzygnięcia.
+
+\FloatBarrier
+\section{Wnioski}
+
+\begin{itemize}
+  \item Emisja zegarka Garmin f\={e}nix~7X Pro Solar była poniżej czułości stanowiska. W~pomiarze
+        wstępnym żaden prążek nie wystawał $5\ \mathrm{dB}$ ponad szum (odczyty
+        $28{,}31$--$29{,}73\ \dBuV$ przy paśmie szumu ok.~$27$--$29\ \dBuV$), a~w~pomiarze
+        końcowym wszystkie 30 odczytów QP ($31{,}81$--$32{,}84\ \dBuV$) różniło się między
+        położeniami najwyżej o~$0{,}06\ \mathrm{dB}$ i~było wyższe od wartości szczytowych.
+        Oba fakty wskazują, że odbiornik mierzył własny szum.
+
+  \item Całkowita moc wyznaczona z~trzech położeń wynosi $107$--$121\ \mathrm{pW}$
+        ($20{,}30$--$20{,}84\ \mathrm{dBpW}$). Korekcja o~tłumienność przewodu
+        ($0{,}24$--$0{,}79\ \mathrm{dB}$) ma mały wpływ. Dużo większy ma nieznana wysokość
+        zegarka w~komorze: zmiana $y_0$ o~$\pm 3\ \mathrm{cm}$ zmienia wynik o~ok.
+        $\pm 3{,}5\ \mathrm{dB}$.
+
+  \item Górne oszacowanie pola jest niższe od poziomu dopuszczalnego klasy~B dla
+        4~częstotliwości przy $3\ \mathrm{m}$ i~3~częstotliwości przy $10\ \mathrm{m}$,
+        wszystkich nie wyższych niż $401{,}58\ \mathrm{MHz}$. Dla pozostałych
+        przekracza go o~$0{,}49$--$8{,}26\ \mathrm{dB}$, najbardziej przy
+        $911{,}80\ \mathrm{MHz}$. Zgodność zegarka z~wymaganiami została więc wykazana tylko
+        w~dolnej części pasma; dla wyższych częstotliwości wynik jest nierozstrzygnięty, a~nie
+        negatywny.
+
+  \item Przy szumie odbiornika na poziomie ok.~$32\ \dBuV$ metoda uproszczona na tym
+        stanowisku nie pozwala potwierdzić zgodności z~klasą~B powyżej ok.~$200\ \mathrm{MHz}$
+        dla urządzeń o~bardzo małej emisji. Aby to poprawić, należałoby użyć przedwzmacniacza
+        lub odbiornika o~niższym szumie własnym, zmierzyć pustą komorę jako odniesienie
+        (pozwoliłoby to sprawdzić pochodzenie prążków $401{,}58$ i~$737{,}20\ \mathrm{MHz}$)
+        oraz zapisać wysokość $y_0$ w~protokole.
+
+  \item Obliczenia sprawdzono, odtwarzając tablicę funkcji przejścia z~\cite{dodatek} ---
+        wyniki zgadzają się co do setnych części decybela. Przy okazji zauważono, że
+        w~kolumnie $FP_v$ dla $d = 3\ \mathrm{m}$, $h_{BU} = 0{,}8\ \mathrm{m}$ od
+        $600\ \mathrm{MHz}$ wzwyż tablica zawiera wartości przepisane z~innych wierszy.
+\end{itemize}
+
+% =====================================================================
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{instr} Z.~M.~Jóskiewicz, \emph{Instrukcja do ćwiczenia nr~3: Pomiar emisyjności
+  urządzeń elektrycznych w~komorze GTEM}, Laboratorium Kompatybilności Elektromagnetycznej,
+  Katedra Telekomunikacji i~Teleinformatyki, Politechnika Wrocławska, Wrocław 2006,
+  rev.~2018, rev.~2025.
+\bibitem{dodatek} Z.~M.~Jóskiewicz, \emph{Materiały pomocnicze do ćwiczenia nr~3: Pomiar
+  emisyjności urządzeń elektrycznych w~komorze GTEM}, Laboratorium Kompatybilności
+  Elektromagnetycznej, Katedra Telekomunikacji i~Teleinformatyki, Politechnika Wrocławska,
+  Wrocław 2004, rev.~2018.
+\bibitem{pn16-1-1} PN-EN~55016-1-1, \emph{Wymagania dotyczące aparatury pomiarowej i~metod
+  pomiaru zaburzeń radioelektrycznych oraz odporności na zaburzenia -- Część 1-1: Aparatura
+  do pomiaru zaburzeń radioelektrycznych i~odporności na zaburzenia -- Aparatura pomiarowa}.
+\bibitem{pn55011} PN-EN~55011, \emph{Urządzenia przemysłowe, naukowe i~medyczne --
+  Charakterystyki zaburzeń radioelektrycznych -- Poziomy dopuszczalne i~metody pomiaru}.
+\bibitem{pn55032} PN-EN~55032, \emph{Kompatybilność elektromagnetyczna urządzeń
+  multimedialnych -- Wymagania dotyczące emisji}.
+\end{thebibliography}
+}
+
+\end{document}
