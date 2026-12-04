@@ -350,7 +350,7 @@ szum~\cite{instr}. W~żadnym położeniu taki prążek się nie pojawił --- śl
 zajmował pasmo ok.~$27$--$29\ \dBuV$ w~całym zakresie (rys.~\ref{fig:ekrany}). Dlatego
 podzielono ekran na 10 działek siatki (po $97\ \mathrm{MHz}$) i~w~każdej odczytano markerem
 częstotliwość i~poziom najwyższego prążka, czyli lokalnego maksimum zaburzeń w~tym fragmencie
-pasma. Instrukcja każe zapisywać właśnie lokalne maksima zaburzeń promieniowanych w~funkcji
+pasma. Instrukcja zaleca zapisywać właśnie lokalne maksima zaburzeń promieniowanych w~funkcji
 częstotliwości~\cite{instr}; podział na działki zapewnił, że wybrane maksima są rozłożone
 w~całym zakresie $30$--$1000\ \mathrm{MHz}$, a~nie skupione w~jednym miejscu widma.
 W~ten sposób w~każdym położeniu zapisano 10~częstotliwości.
@@ -377,8 +377,15 @@ Z~częstotliwości zapisanych w~pomiarze wstępnym wybrano 10, w~tym $401{,}58\ 
 i~$737{,}20\ \mathrm{MHz}$, które pojawiły się we wszystkich trzech położeniach. Dla każdej
 z~nich w~każdym położeniu zmierzono poziom detektorem quasi-szczytowym (QP), z~nastawami
 z~tabeli~\ref{tab:nastawy-kon}. Odbiornik dostrajano pokrętłem w~zakresie
-$\pm 50\ \mathrm{kHz}$ wokół częstotliwości z~pomiaru wstępnego, szukając największego
+$\pm 50\ \mathrm{kHz}$ (włącznie) wokół częstotliwości z~pomiaru wstępnego, szukając największego
 wskazania. Zapisywano częstotliwość po dostrojeniu i~poziom.
+
+Wybrane częstotliwości obejmują zakres $83$--$912\ \mathrm{MHz}$: po dwie przypadają na
+działki $30$--$127\ \mathrm{MHz}$ i~$515$--$612\ \mathrm{MHz}$, po jednej na działki
+$127$--$418\ \mathrm{MHz}$ i~$709$--$1000\ \mathrm{MHz}$. Detektorem QP nie sprawdzono więc
+pasma $30$--$83\ \mathrm{MHz}$ (choć w~pomiarze~3 zanotowano tam prążek
+$42{,}68\ \mathrm{MHz}$) ani działek $418$--$515\ \mathrm{MHz}$ i~$612$--$709\ \mathrm{MHz}$.
+Ocena zgodności w~p.~\ref{sec:zgodnosc} dotyczy tylko zmierzonych częstotliwości.
 
 \begin{table}[H]
   \centering
@@ -543,12 +550,20 @@ częstotliwości poziomy w~trzech położeniach różnią się najwyżej o~$0{,}
 Wartości QP są przy tym o~$2{,}4$--$3{,}8\ \mathrm{dB}$ \emph{wyższe} od wartości szczytowych
 z~pomiaru wstępnego, np. dla $401{,}58\ \mathrm{MHz}$ w~pomiarze~1:
 $\Delta = U_{QP} - U_{PK} = 31{,}99\ \dBuV - 29{,}19\ \dBuV = 2{,}80\ \mathrm{dB}$.
-Dla sygnału pochodzącego od urządzenia detektor QP nie może wskazać więcej niż detektor
-szczytowy~\cite{pn16-1-1}. Różnicę tłumaczy więc inny tryb pracy przyrządu i~szersze pasmo
-RBW ($120\ \mathrm{kHz}$ zamiast $100\ \mathrm{kHz}$, co dla szumu daje
-$10\log(120/100) = 0{,}8\ \mathrm{dB}$ więcej). Razem z~brakiem zależności od położenia
-zegarka oznacza to, że odbiornik w~pomiarze końcowym wskazywał własny szum, a~emisja
-zegarka była poniżej czułości stanowiska. Obliczenia w~kolejnych punktach dają zatem
+Dla tego samego sygnału detektor QP nie może wskazać więcej niż detektor
+szczytowy~\cite{pn16-1-1}; dotyczy to także szumu, którego wartość szczytowa z~funkcją
+\emph{Max hold} powinna leżeć wyżej niż wartość QP. Szersze pasmo RBW w~pomiarze końcowym
+($120\ \mathrm{kHz}$ zamiast $100\ \mathrm{kHz}$) wyjaśnia tylko
+$10\log(120/100) = 0{,}8\ \mathrm{dB}$ różnicy. Pozostała część wynika najpewniej z~innej
+kalibracji lub konfiguracji toru wejściowego przyrządu w~trybach \emph{Sweep}
+i~\emph{Receiver} (np. tłumika lub przedwzmacniacza); na podstawie zapisanych danych nie da
+się tego rozstrzygnąć. Dlatego poziomów z~obu pomiarów nie porównywano ze sobą ilościowo,
+a~do obliczeń użyto wyłącznie wartości QP, wyższych, a~więc bezpieczniejszych dla oceny.
+
+O~tym, że odbiornik w~pomiarze końcowym wskazywał własny szum, świadczy przede wszystkim
+brak zależności od położenia zegarka: obrót urządzenia o~$90^\circ$ zmienia sprzężenie z~polem
+w~komorze, a~poziomy różnią się najwyżej o~$0{,}06\ \mathrm{dB}$. Emisja zegarka była zatem
+poniżej czułości stanowiska. Obliczenia w~kolejnych punktach dają zatem
 \textbf{górne oszacowanie} pola promieniowanego przez zegarek.
 
 \subsection{Całkowita moc promieniowana}
@@ -649,6 +664,13 @@ założenie $y_0 = b/2$ wpływa bezpośrednio na wynik. Zmiana $y_0$ o~$\pm 3\ \
 $20{,}20\ \sqrt{\Omega}/\mathrm{m}$, czyli wyniki natężenia pola o~$+3{,}4$ lub
 $-3{,}5\ \mathrm{dB}$. Jest to największe źródło niepewności w~tym opracowaniu --- wpływ
 tłumienności przewodu ($0{,}24$--$0{,}79\ \mathrm{dB}$) jest kilka razy mniejszy.
+
+Na wynik wpływają też czynniki, których nie oszacowano liczbowo. Dokładność pomiaru poziomu
+odbiornikiem HMS3010 jest wg danych producenta rzędu $\pm 1{,}5\ \mathrm{dB}$. Metoda
+uproszczona zakłada ponadto, że BU promieniuje jak dipol półfalowy i~że trzy położenia
+wystarczają do wyznaczenia mocy całkowitej; dlatego daje ona oszacowanie od góry, a~nie wartość
+dokładną~\cite{dodatek}. Wyniki przedstawione dalej należy traktować z~niepewnością rzędu
+kilku decybeli.
 
 \subsection{Natężenie pola w~warunkach OATS}
 
@@ -821,6 +843,7 @@ $|SF_V|_{max} = 0{,}1534\ \mathrm{m^{-1}}$ ($h_a = 1{,}0\ \mathrm{m}$), $E_{max}
 \end{figure}
 
 \subsection{Ocena zgodności}
+\label{sec:zgodnosc}
 
 Zegarek jest urządzeniem powszechnego użytku stosowanym w~środowisku mieszkalnym, dlatego
 przyjęto wymagania dla klasy~B. Poziomy dopuszczalne wzięto z~tabeli~1
@@ -850,6 +873,13 @@ o~ok.~$20$--$27\ \mathrm{dB}$ między $83$ a~$912\ \mathrm{MHz}$ (tabela~\ref{ta
 czynnik~$k_0$. Przy stałym poziomie szumu odbiornika oszacowanie pola rośnie więc razem
 z~częstotliwością, niezależnie od zegarka.
 
+Wyjątkiem od tej tendencji jest $213{,}40\ \mathrm{MHz}$: oszacowanie przekracza tam poziom
+dopuszczalny, choć przy wyższej częstotliwości $281{,}30\ \mathrm{MHz}$ się w~nim mieści.
+Powodem jest skok poziomu dopuszczalnego o~$7\ \mathrm{dB}$ przy $230\ \mathrm{MHz}$ ---
+poniżej tej częstotliwości limit jest niższy, a~oszacowanie $E_{max}$ rośnie między $213$
+a~$281\ \mathrm{MHz}$ tylko o~ok.~$2{,}5\ \mathrm{dB}$ (tabele~\ref{tab:pole3}
+i~\ref{tab:pole10}).
+
 Zgodnie z~\cite{dodatek} przekroczenie w~metodzie uproszczonej nie oznacza, że urządzenie nie
 spełnia wymagań. Tutaj dodatkowo napięcia wejściowe były szumem odbiornika, a~nie sygnałem
 zegarka, więc przekroczenia pokazują granicę czułości stanowiska, a~nie rzeczywistą emisję.
@@ -867,8 +897,10 @@ z~przekroczeniem ćwiczenie nie daje rozstrzygnięcia.
         wstępnym żaden prążek nie wystawał $5\ \mathrm{dB}$ ponad szum (odczyty
         $28{,}31$--$29{,}73\ \dBuV$ przy paśmie szumu ok.~$27$--$29\ \dBuV$), a~w~pomiarze
         końcowym wszystkie 30 odczytów QP ($31{,}81$--$32{,}84\ \dBuV$) różniło się między
-        położeniami najwyżej o~$0{,}06\ \mathrm{dB}$ i~było wyższe od wartości szczytowych.
-        Oba fakty wskazują, że odbiornik mierzył własny szum.
+        położeniami najwyżej o~$0{,}06\ \mathrm{dB}$. Brak zależności od położenia zegarka
+        wskazuje, że odbiornik mierzył własny szum. Odczyty QP były o~$2{,}4$--$3{,}8\ \mathrm{dB}$
+        wyższe od szczytowych z~pomiaru wstępnego, czego nie da się wyjaśnić samym szumem;
+        najpewniej tryby \emph{Sweep} i~\emph{Receiver} przyrządu różnią się kalibracją.
 
   \item Całkowita moc wyznaczona z~trzech położeń wynosi $107$--$121\ \mathrm{pW}$
         ($20{,}30$--$20{,}84\ \mathrm{dBpW}$). Korekcja o~tłumienność przewodu
@@ -880,13 +912,16 @@ z~przekroczeniem ćwiczenie nie daje rozstrzygnięcia.
         4~częstotliwości przy $3\ \mathrm{m}$ i~3~częstotliwości przy $10\ \mathrm{m}$,
         wszystkich nie wyższych niż $401{,}58\ \mathrm{MHz}$. Dla pozostałych
         przekracza go o~$0{,}49$--$8{,}26\ \mathrm{dB}$, najbardziej przy
-        $911{,}80\ \mathrm{MHz}$. Zgodność zegarka z~wymaganiami została więc wykazana tylko
-        w~dolnej części pasma; dla wyższych częstotliwości wynik jest nierozstrzygnięty, a~nie
-        negatywny.
+        $911{,}80\ \mathrm{MHz}$. Zgodność zegarka z~wymaganiami została więc wykazana dla
+        $83{,}42$, $110{,}58$ i~$281{,}30\ \mathrm{MHz}$ (obie odległości) oraz
+        $401{,}58\ \mathrm{MHz}$ (tylko $3\ \mathrm{m}$). Przy $213{,}40\ \mathrm{MHz}$ i~od
+        $545{,}14\ \mathrm{MHz}$ wzwyż wynik jest nierozstrzygnięty, a~nie negatywny;
+        przekroczenie przy $213{,}40\ \mathrm{MHz}$ wynika z~niższego limitu poniżej
+        $230\ \mathrm{MHz}$. Pasma $30$--$83\ \mathrm{MHz}$ nie zbadano detektorem QP.
 
   \item Przy szumie odbiornika na poziomie ok.~$32\ \dBuV$ metoda uproszczona na tym
-        stanowisku nie pozwala potwierdzić zgodności z~klasą~B powyżej ok.~$200\ \mathrm{MHz}$
-        dla urządzeń o~bardzo małej emisji. Aby to poprawić, należałoby użyć przedwzmacniacza
+        stanowisku nie pozwala potwierdzić zgodności z~klasą~B dla urządzeń o~bardzo małej
+        emisji w~przedziale $\approx 200$--$230\ \mathrm{MHz}$ oraz powyżej ok.~$400$--$500\ \mathrm{MHz}$. Aby to poprawić, należałoby użyć przedwzmacniacza
         lub odbiornika o~niższym szumie własnym, zmierzyć pustą komorę jako odniesienie
         (pozwoliłoby to sprawdzić pochodzenie prążków $401{,}58$ i~$737{,}20\ \mathrm{MHz}$)
         oraz zapisać wysokość $y_0$ w~protokole.
