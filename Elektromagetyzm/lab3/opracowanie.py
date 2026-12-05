@@ -21,8 +21,8 @@ KAT = os.path.dirname(os.path.abspath(__file__))
 B = 0.30        # odleglosc septum od dna komory [m]
 A2 = 0.23       # szerokosc komory 2a [m]
 G = 0.06        # odleglosc septum od bocznej sciany [m]
-# Wysokosci zrodla nad dnem nie zapisano w protokole -> srodek przestrzeni pomiarowej.
-Y0 = B / 2      # [m]  (kalibracja: zmien, jesli znana jest zmierzona wartosc)
+# Wysokosci srodka BU nad dnem nie zapisano w protokole -> wartosc przyjeta.
+Y0 = 0.02       # [m]
 X0 = 0.0        # BU na osi komory [m]
 ZC = 50.0       # impedancja wejscia komory / odbiornika [Ohm]
 H_BU = 0.8      # wysokosc BU nad plaszczyzna odniesienia [m]

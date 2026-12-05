@@ -255,10 +255,9 @@ pokazano na rys.~\ref{fig:zegarek}.
 
 Wymiary przekroju komory w~miejscu ustawienia zegarka zestawiono
 w~tabeli~\ref{tab:wymiary}; oznaczenia są takie jak na rys.~\ref{fig:przekroj}.
-Wysokości środka zegarka nad dnem komory $y_0$ nie zapisano w~protokole. Zgodnie
-z~instrukcją BU ustawia się tak, żeby jego środek leżał w~środku przestrzeni pomiarowej
-komory~\cite{instr}, dlatego przyjęto $y_0 = b/2$. Wpływ tego założenia na wynik
-oszacowano w~p.~\ref{sec:eoy}.
+Wysokości środka zegarka nad dnem komory $y_0$ nie zapisano w~protokole. Do obliczeń
+przyjęto $y_0 = 2\ \mathrm{cm}$; wpływ niepewności tej wartości na wynik oszacowano
+w~p.~\ref{sec:eoy}.
 
 \begin{table}[H]
   \centering
@@ -276,7 +275,7 @@ oszacowano w~p.~\ref{sec:eoy}.
     \hline
     odległość septum od bocznej ściany & $g$ & $6\ \mathrm{cm}$ & protokół \\
     \hline
-    wysokość środka BU nad dnem & $y_0$ & $15\ \mathrm{cm}$ & przyjęto $y_0 = b/2$ \\
+    wysokość środka BU nad dnem & $y_0$ & $2\ \mathrm{cm}$ & wartość przyjęta \\
     \hline
     położenie BU względem osi komory & $x_0$ & $0\ \mathrm{cm}$ & BU na osi komory \\
     \hline
@@ -639,31 +638,37 @@ gdzie $J_0$ to funkcja Bessela rzędu zerowego:
 
 \paragraph{Przykład obliczeń.} Dla wymiarów z~tabeli~\ref{tab:wymiary}
 ($a = 0{,}115\ \mathrm{m}$, $b = 0{,}30\ \mathrm{m}$, $g = 0{,}06\ \mathrm{m}$,
-$x_0 = 0$, $y_0 = 0{,}15\ \mathrm{m}$) pierwszy wyraz sumy ($m = 1$):
+$x_0 = 0$, $y_0 = 0{,}02\ \mathrm{m}$) pierwszy wyraz sumy ($m = 1$):
 \begin{align*}
   \frac{\pi}{2a} &= \frac{\pi}{0{,}23\ \mathrm{m}} = 13{,}66\ \mathrm{m^{-1}},\\
-  \frac{\cosh(13{,}66 \cdot 0{,}15)}{\sinh(13{,}66 \cdot 0{,}30)} &= \frac{\cosh(2{,}049)}{\sinh(4{,}098)}
-     = \frac{3{,}944}{30{,}09} = 0{,}1311, \qquad
+  \frac{\cosh(13{,}66 \cdot 0{,}02)}{\sinh(13{,}66 \cdot 0{,}30)} &= \frac{\cosh(0{,}273)}{\sinh(4{,}098)}
+     = \frac{1{,}0375}{30{,}09} = 0{,}03448, \qquad
   J_0(13{,}66 \cdot 0{,}06) = J_0(0{,}820) = 0{,}8390,\\
-  e_{oy}^{(m=1)} &= \frac{2}{0{,}115\ \mathrm{m}} \sqrt{50\ \Omega} \cdot 0{,}1311 \cdot 1 \cdot 1 \cdot 0{,}8390
-     = 122{,}98 \cdot 0{,}1100\ \tfrac{\sqrt{\Omega}}{\mathrm{m}} = 13{,}52\ \tfrac{\sqrt{\Omega}}{\mathrm{m}}.
+  e_{oy}^{(m=1)} &= \frac{2}{0{,}115\ \mathrm{m}} \sqrt{50\ \Omega} \cdot 0{,}03448 \cdot 1 \cdot 1 \cdot 0{,}8390
+     = 122{,}98 \cdot 0{,}02893\ \tfrac{\sqrt{\Omega}}{\mathrm{m}} = 3{,}557\ \tfrac{\sqrt{\Omega}}{\mathrm{m}}.
 \end{align*}
-Wyraz dla $m = 3$ jest ponad tysiąc razy mniejszy ($5{,}9 \cdot 10^{-5}$ wobec $0{,}1100$),
-dalsze jeszcze mniejsze. Suma do $m = 99$ daje
-$e_{oy} = 13{,}53\ \sqrt{\Omega}/\mathrm{m}$.
+Wyraz dla $m = 3$ jest kilkadziesiąt tysięcy razy mniejszy ($3{,}4 \cdot 10^{-7}$ wobec $0{,}02893$
+przed pomnożeniem przez $122{,}98$), dalsze jeszcze mniejsze. Suma do $m = 99$ daje
+$e_{oy} = 3{,}56\ \sqrt{\Omega}/\mathrm{m}$.
 
 Dla porównania uproszczony wzór dla komory TEM~(50) z~\cite{dodatek},
 $e_{oy} = \sqrt{Z_c}/b = \sqrt{50}/0{,}30 = 23{,}57\ \sqrt{\Omega}/\mathrm{m}$, daje wartość
-większą. Zakłada on równomierne pole między septum a~dnem, jak między dwiema szerokimi
-płytami. W~użytej komorze septum ma szerokość tylko $2a - 2g = 11\ \mathrm{cm}$, więc
-w~połowie wysokości pole jest wyraźnie słabsze.
+większą, ponad sześciokrotnie. Zakłada on równomierne pole między septum a~dnem, jak między
+dwiema szerokimi płytami. W~użytej komorze septum ma szerokość tylko
+$2a - 2g = 11\ \mathrm{cm}$, więc pole jest skupione pod septum, a~tuż przy dnie, gdzie leżał
+zegarek, jest wyraźnie słabsze. Małe $e_{oy}$ oznacza słabe sprzężenie BU z~komorą: ten sam
+poziom na wejściu komory odpowiada większej mocy promieniowanej, a~więc większemu polu
+w~warunkach OATS.
 
 Natężenie pola w~punkcie obserwacji jest odwrotnie proporcjonalne do $e_{oy}$, więc
-założenie $y_0 = b/2$ wpływa bezpośrednio na wynik. Zmiana $y_0$ o~$\pm 3\ \mathrm{cm}$
-($y_0 = 12$ lub $18\ \mathrm{cm}$) zmienia $e_{oy}$ do $9{,}16$ lub
-$20{,}20\ \sqrt{\Omega}/\mathrm{m}$, czyli wyniki natężenia pola o~$+3{,}4$ lub
-$-3{,}5\ \mathrm{dB}$. Jest to największe źródło niepewności w~tym opracowaniu --- wpływ
-tłumienności przewodu ($0{,}24$--$0{,}79\ \mathrm{dB}$) jest kilka razy mniejszy.
+wartość $y_0$ wpływa bezpośrednio na wynik. Przy dnie komory $e_{oy}$ zmienia się
+z~wysokością wolno: zmiana $y_0$ o~$\pm 1\ \mathrm{cm}$ ($y_0 = 1$ lub $3\ \mathrm{cm}$)
+daje $e_{oy} = 3{,}46$ lub $3{,}72\ \sqrt{\Omega}/\mathrm{m}$, czyli zmienia wyniki natężenia
+pola o~$+0{,}24$ lub $-0{,}39\ \mathrm{dB}$. Jest to wpływ porównywalny z~tłumiennością
+przewodu ($0{,}24$--$0{,}79\ \mathrm{dB}$). Dla porównania, gdyby zegarek stał w~środku
+przestrzeni pomiarowej ($y_0 = b/2 = 15\ \mathrm{cm}$), $e_{oy}$ wyniosłoby
+$13{,}53\ \sqrt{\Omega}/\mathrm{m}$, a~wszystkie wyniki natężenia pola byłyby
+o~$11{,}6\ \mathrm{dB}$ niższe --- położenie BU w~komorze ma więc na wynik decydujący wpływ.
 
 Na wynik wpływają też czynniki, których nie oszacowano liczbowo. Dokładność pomiaru poziomu
 odbiornikiem HMS3010 jest wg danych producenta rzędu $\pm 1{,}5\ \mathrm{dB}$. Metoda
@@ -763,23 +768,23 @@ tak jak w~tablicy.
   k_0 &= \frac{\pi \cdot 401{,}58}{150}\ \mathrm{m^{-1}} = 8{,}411\ \mathrm{m^{-1}},\\
   |SF_H|_{max} &= 0{,}5438\ \mathrm{m^{-1}}\ (h_a = 1{,}0\ \mathrm{m}), \qquad
   |SF_V|_{max} = 0{,}4659\ \mathrm{m^{-1}}\ (h_a = 1{,}5\ \mathrm{m}),\\
-  E_{max} &= \frac{60\ \Omega \cdot 8{,}411\ \mathrm{m^{-1}}}{13{,}53\ \sqrt{\Omega}/\mathrm{m}}
+  E_{max} &= \frac{60\ \Omega \cdot 8{,}411\ \mathrm{m^{-1}}}{3{,}557\ \sqrt{\Omega}/\mathrm{m}}
      \sqrt{1{,}072 \cdot 10^{-10}\ \mathrm{W}}
-     = 37{,}30\ \sqrt{\Omega} \cdot 1{,}035 \cdot 10^{-5}\ \sqrt{\mathrm{W}}\\
-     &= 3{,}862 \cdot 10^{-4}\ \mathrm{V} = 386{,}2\ \mu\mathrm{V},\\
-  E_{Hmax} &= 386{,}2\ \mu\mathrm{V} \cdot 0{,}5438\ \mathrm{m^{-1}} = 210{,}0\ \mu\mathrm{V/m}
-     \ \rightarrow\ 20\log(210{,}0) = 46{,}45\ \mathrm{dB\mu V/m},\\
-  E_{Vmax} &= 386{,}2\ \mu\mathrm{V} \cdot 0{,}4659\ \mathrm{m^{-1}} = 179{,}9\ \mu\mathrm{V/m}
-     \ \rightarrow\ 20\log(179{,}9) = 45{,}10\ \mathrm{dB\mu V/m},\\
-  E_{max} - L &= 46{,}45\ \mathrm{dB\mu V/m} - 47\ \mathrm{dB\mu V/m} = -0{,}55\ \mathrm{dB}.
+     = 141{,}86\ \sqrt{\Omega} \cdot 1{,}035 \cdot 10^{-5}\ \sqrt{\mathrm{W}}\\
+     &= 1{,}469 \cdot 10^{-3}\ \mathrm{V} = 1468{,}8\ \mu\mathrm{V},\\
+  E_{Hmax} &= 1468{,}8\ \mu\mathrm{V} \cdot 0{,}5438\ \mathrm{m^{-1}} = 798{,}7\ \mu\mathrm{V/m}
+     \ \rightarrow\ 20\log(798{,}7) = 58{,}05\ \mathrm{dB\mu V/m},\\
+  E_{Vmax} &= 1468{,}8\ \mu\mathrm{V} \cdot 0{,}4659\ \mathrm{m^{-1}} = 684{,}3\ \mu\mathrm{V/m}
+     \ \rightarrow\ 20\log(684{,}3) = 56{,}70\ \mathrm{dB\mu V/m},\\
+  E_{max} - L &= 58{,}05\ \mathrm{dB\mu V/m} - 47\ \mathrm{dB\mu V/m} = +11{,}05\ \mathrm{dB}.
 \end{align*}
-Ten sam wynik dają wzory~\eqref{eq:fp} i~\eqref{eq:fp2}: $E_{Hmax} = 20{,}302 + 31{,}779 - 20\log(13{,}53/\sqrt{50})
-= 20{,}302 + 31{,}779 - 5{,}635 = 46{,}446 \approx 46{,}45\ \mathrm{dB\mu V/m}$.
+Ten sam wynik dają wzory~\eqref{eq:fp} i~\eqref{eq:fp2}: $E_{Hmax} = 20{,}302 + 31{,}779 - 20\log(3{,}557/\sqrt{50})
+= 20{,}302 + 31{,}779 + 5{,}967 = 58{,}048 \approx 58{,}05\ \mathrm{dB\mu V/m}$.
 
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}
-    \begin{axis}[wykres, ymin=29, ymax=57, ytick={30,35,...,55},
+    \begin{axis}[wykres, ymin=38, ymax=70, ytick={40,45,...,70},
                  ylabel={Natężenie pola $E$ [dB\textmu V/m]}]
       \addplot[only marks, mark=*, mark size=2.4pt, seriaA] table[x=f, y=EH] {dane/pole_3m.dat};
       \addlegendentry{$E_{Hmax}$ (składowa pozioma)}
@@ -817,17 +822,17 @@ Ten sam wynik dają wzory~\eqref{eq:fp} i~\eqref{eq:fp2}: $E_{Hmax} = 20{,}302 +
 $d = 10\ \mathrm{m}$: $|SF_H|_{max} = 0{,}1940\ \mathrm{m^{-1}}$ ($h_a = 2{,}4\ \mathrm{m}$),
 $|SF_V|_{max} = 0{,}1534\ \mathrm{m^{-1}}$ ($h_a = 1{,}0\ \mathrm{m}$), $E_{max}$ jak wyżej:
 \begin{align*}
-  E_{Hmax} &= 386{,}2\ \mu\mathrm{V} \cdot 0{,}1940\ \mathrm{m^{-1}} = 74{,}92\ \mu\mathrm{V/m}
-     \ \rightarrow\ 20\log(74{,}92) = 37{,}49\ \mathrm{dB\mu V/m},\\
-  E_{Vmax} &= 386{,}2\ \mu\mathrm{V} \cdot 0{,}1534\ \mathrm{m^{-1}} = 59{,}24\ \mu\mathrm{V/m}
-     \ \rightarrow\ 20\log(59{,}24) = 35{,}45\ \mathrm{dB\mu V/m},\\
-  E_{max} - L &= 37{,}49\ \mathrm{dB\mu V/m} - 37\ \mathrm{dB\mu V/m} = +0{,}49\ \mathrm{dB}.
+  E_{Hmax} &= 1468{,}8\ \mu\mathrm{V} \cdot 0{,}1940\ \mathrm{m^{-1}} = 284{,}9\ \mu\mathrm{V/m}
+     \ \rightarrow\ 20\log(284{,}9) = 49{,}09\ \mathrm{dB\mu V/m},\\
+  E_{Vmax} &= 1468{,}8\ \mu\mathrm{V} \cdot 0{,}1534\ \mathrm{m^{-1}} = 225{,}3\ \mu\mathrm{V/m}
+     \ \rightarrow\ 20\log(225{,}3) = 47{,}06\ \mathrm{dB\mu V/m},\\
+  E_{max} - L &= 49{,}09\ \mathrm{dB\mu V/m} - 37\ \mathrm{dB\mu V/m} = +12{,}09\ \mathrm{dB}.
 \end{align*}
 
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}
-    \begin{axis}[wykres, ymin=16, ymax=47, ytick={20,25,...,45},
+    \begin{axis}[wykres, ymin=26, ymax=60, ytick={30,35,...,60},
                  ylabel={Natężenie pola $E$ [dB\textmu V/m]}]
       \addplot[only marks, mark=*, mark size=2.4pt, seriaA] table[x=f, y=EH] {dane/pole_10m.dat};
       \addlegendentry{$E_{Hmax}$ (składowa pozioma)}
@@ -854,40 +859,32 @@ dla urządzeń multimedialnych~\cite{pn55032}, do których można zaliczyć zega
 bezprzewodową, więc wybór normy nie zmienia oceny.
 
 Wyniki z~tabel~\ref{tab:pole3} i~\ref{tab:pole10} (rys.~\ref{fig:pole3}
-i~\ref{fig:pole10}):
+i~\ref{fig:pole10}): górne oszacowanie natężenia pola przekracza poziom dopuszczalny
+klasy~B dla wszystkich 10~częstotliwości, przy obu odległościach:
 \begin{itemize}
-  \item $d = 3\ \mathrm{m}$: górne oszacowanie jest niższe od poziomu dopuszczalnego dla
-        4~z~10 częstotliwości ($83{,}42$; $110{,}58$; $281{,}30$; $401{,}58\ \mathrm{MHz}$),
-        z~zapasem od $0{,}55$ do $7{,}49\ \mathrm{dB}$. Dla 6~częstotliwości
-        ($213{,}40$ oraz od $545{,}14$ do $911{,}80\ \mathrm{MHz}$) jest wyższe, o~$2{,}00$
-        do $8{,}15\ \mathrm{dB}$.
-  \item $d = 10\ \mathrm{m}$: oszacowanie jest niższe od poziomu dopuszczalnego dla
-        3~częstotliwości ($83{,}42$; $110{,}58$; $281{,}30\ \mathrm{MHz}$), z~zapasem od
-        $2{,}67$ do $5{,}65\ \mathrm{dB}$. Dla 7~częstotliwości ($213{,}40$, $401{,}58$ oraz od
-        $545{,}14$ do $911{,}80\ \mathrm{MHz}$) jest wyższe, o~$0{,}49$ do $8{,}26\ \mathrm{dB}$.
+  \item $d = 3\ \mathrm{m}$: o~$4{,}11$ (przy $83{,}42\ \mathrm{MHz}$) do
+        $19{,}75\ \mathrm{dB}$ (przy $911{,}80\ \mathrm{MHz}$);
+  \item $d = 10\ \mathrm{m}$: o~$5{,}95$ (przy $83{,}42\ \mathrm{MHz}$) do
+        $19{,}86\ \mathrm{dB}$ (przy $911{,}80\ \mathrm{MHz}$).
 \end{itemize}
+Najmniejsze przekroczenie jest kilka razy większe od niepewności wynikającej
+z~przyjętej wartości $y_0$ (ok.~$0{,}4\ \mathrm{dB}$, p.~\ref{sec:eoy}) i~od dokładności
+odbiornika (ok.~$\pm 1{,}5\ \mathrm{dB}$), więc wynik nie zależy od tych czynników.
 
 Przekroczenia rosną z~częstotliwością, choć zmierzona moc jest prawie stała
 (tabela~\ref{tab:moc}). Wynika to z~funkcji przejścia --- $FP$ rośnie z~częstotliwością
 o~ok.~$20$--$27\ \mathrm{dB}$ między $83$ a~$912\ \mathrm{MHz}$ (tabela~\ref{tab:fp}), bo zawiera
 czynnik~$k_0$. Przy stałym poziomie szumu odbiornika oszacowanie pola rośnie więc razem
-z~częstotliwością, niezależnie od zegarka.
-
-Wyjątkiem od tej tendencji jest $213{,}40\ \mathrm{MHz}$: oszacowanie przekracza tam poziom
-dopuszczalny, choć przy wyższej częstotliwości $281{,}30\ \mathrm{MHz}$ się w~nim mieści.
-Powodem jest skok poziomu dopuszczalnego o~$7\ \mathrm{dB}$ przy $230\ \mathrm{MHz}$ ---
-poniżej tej częstotliwości limit jest niższy, a~oszacowanie $E_{max}$ rośnie między $213$
-a~$281\ \mathrm{MHz}$ tylko o~ok.~$2{,}5\ \mathrm{dB}$ (tabele~\ref{tab:pole3}
-i~\ref{tab:pole10}).
+z~częstotliwością, niezależnie od zegarka. Wyjątkiem jest $213{,}40\ \mathrm{MHz}$, gdzie
+przekroczenie ($13{,}6\ \mathrm{dB}$ przy $3\ \mathrm{m}$) jest większe niż przy
+$281{,}30\ \mathrm{MHz}$ ($9{,}2\ \mathrm{dB}$) --- powodem jest skok poziomu dopuszczalnego
+o~$7\ \mathrm{dB}$ przy $230\ \mathrm{MHz}$.
 
 Zgodnie z~\cite{dodatek} przekroczenie w~metodzie uproszczonej nie oznacza, że urządzenie nie
 spełnia wymagań. Tutaj dodatkowo napięcia wejściowe były szumem odbiornika, a~nie sygnałem
 zegarka, więc przekroczenia pokazują granicę czułości stanowiska, a~nie rzeczywistą emisję.
-Zgodność z~wymaganiami klasy~B wykazano więc tylko dla częstotliwości, przy których górne
-oszacowanie jest niższe od poziomu dopuszczalnego. Zapas większy niż ok.~$3{,}5\ \mathrm{dB}$,
-czyli niż wpływ nieznanego $y_0$ (p.~\ref{sec:eoy}), jest tylko dla $83{,}42\ \mathrm{MHz}$
-(obie odległości) i~$110{,}58\ \mathrm{MHz}$ (dla $3\ \mathrm{m}$). Dla częstotliwości
-z~przekroczeniem ćwiczenie nie daje rozstrzygnięcia.
+Ćwiczenie nie daje zatem rozstrzygnięcia dla żadnej z~mierzonych częstotliwości: nie wykazano
+ani zgodności zegarka z~wymaganiami klasy~B, ani jej braku.
 
 \FloatBarrier
 \section{Wnioski}
@@ -904,27 +901,29 @@ z~przekroczeniem ćwiczenie nie daje rozstrzygnięcia.
 
   \item Całkowita moc wyznaczona z~trzech położeń wynosi $107$--$121\ \mathrm{pW}$
         ($20{,}30$--$20{,}84\ \mathrm{dBpW}$). Korekcja o~tłumienność przewodu
-        ($0{,}24$--$0{,}79\ \mathrm{dB}$) ma mały wpływ. Dużo większy ma nieznana wysokość
-        zegarka w~komorze: zmiana $y_0$ o~$\pm 3\ \mathrm{cm}$ zmienia wynik o~ok.
-        $\pm 3{,}5\ \mathrm{dB}$.
+        ($0{,}24$--$0{,}79\ \mathrm{dB}$) ma mały wpływ, podobnie jak niepewność
+        przyjętej wysokości zegarka ($y_0 = 2\ \mathrm{cm}$, zmiana o~$\pm 1\ \mathrm{cm}$
+        daje ok.~$0{,}4\ \mathrm{dB}$). Decydujące jest natomiast samo położenie przy dnie
+        komory: w~środku przestrzeni pomiarowej ($y_0 = 15\ \mathrm{cm}$) wyniki byłyby
+        o~$11{,}6\ \mathrm{dB}$ niższe.
 
-  \item Górne oszacowanie pola jest niższe od poziomu dopuszczalnego klasy~B dla
-        4~częstotliwości przy $3\ \mathrm{m}$ i~3~częstotliwości przy $10\ \mathrm{m}$,
-        wszystkich nie wyższych niż $401{,}58\ \mathrm{MHz}$. Dla pozostałych
-        przekracza go o~$0{,}49$--$8{,}26\ \mathrm{dB}$, najbardziej przy
-        $911{,}80\ \mathrm{MHz}$. Zgodność zegarka z~wymaganiami została więc wykazana dla
-        $83{,}42$, $110{,}58$ i~$281{,}30\ \mathrm{MHz}$ (obie odległości) oraz
-        $401{,}58\ \mathrm{MHz}$ (tylko $3\ \mathrm{m}$). Przy $213{,}40\ \mathrm{MHz}$ i~od
-        $545{,}14\ \mathrm{MHz}$ wzwyż wynik jest nierozstrzygnięty, a~nie negatywny;
-        przekroczenie przy $213{,}40\ \mathrm{MHz}$ wynika z~niższego limitu poniżej
-        $230\ \mathrm{MHz}$. Pasma $30$--$83\ \mathrm{MHz}$ nie zbadano detektorem QP.
+  \item Górne oszacowanie pola przekracza poziom dopuszczalny klasy~B dla wszystkich
+        10~częstotliwości: o~$4{,}11$--$19{,}75\ \mathrm{dB}$ przy $3\ \mathrm{m}$
+        i~o~$5{,}95$--$19{,}86\ \mathrm{dB}$ przy $10\ \mathrm{m}$, najbardziej przy
+        $911{,}80\ \mathrm{MHz}$. Ponieważ zmierzono szum odbiornika, a~nie emisję zegarka,
+        wynik jest nierozstrzygnięty, a~nie negatywny: metoda uproszczona nie pozwoliła
+        wykazać zgodności zegarka z~wymaganiami. Pasma $30$--$83\ \mathrm{MHz}$ nie zbadano
+        detektorem QP.
 
-  \item Przy szumie odbiornika na poziomie ok.~$32\ \dBuV$ metoda uproszczona na tym
-        stanowisku nie pozwala potwierdzić zgodności z~klasą~B dla urządzeń o~bardzo małej
-        emisji w~przedziale $\approx 200$--$230\ \mathrm{MHz}$ oraz powyżej ok.~$400$--$500\ \mathrm{MHz}$. Aby to poprawić, należałoby użyć przedwzmacniacza
-        lub odbiornika o~niższym szumie własnym, zmierzyć pustą komorę jako odniesienie
-        (pozwoliłoby to sprawdzić pochodzenie prążków $401{,}58$ i~$737{,}20\ \mathrm{MHz}$)
-        oraz zapisać wysokość $y_0$ w~protokole.
+  \item Przy szumie odbiornika na poziomie ok.~$32\ \dBuV$ i~zegarku leżącym przy dnie
+        komory stanowisko nie pozwala potwierdzić zgodności z~klasą~B dla urządzeń
+        o~bardzo małej emisji w~całym zakresie $83$--$912\ \mathrm{MHz}$. Aby to poprawić,
+        należałoby ustawić BU w~środku przestrzeni pomiarowej, jak zaleca
+        instrukcja~\cite{instr} (silniejsze sprzężenie z~komorą, wyniki niższe
+        o~ok.~$11{,}6\ \mathrm{dB}$), użyć przedwzmacniacza lub odbiornika o~niższym szumie
+        własnym, zmierzyć pustą komorę jako odniesienie (pozwoliłoby to sprawdzić
+        pochodzenie prążków $401{,}58$ i~$737{,}20\ \mathrm{MHz}$) oraz zapisać wysokość
+        $y_0$ w~protokole.
 
   \item Obliczenia sprawdzono, odtwarzając tablicę funkcji przejścia z~\cite{dodatek} ---
         wyniki zgadzają się co do setnych części decybela. Przy okazji zauważono, że
